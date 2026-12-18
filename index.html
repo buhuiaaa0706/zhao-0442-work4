@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>花间集｜鲜花绿植商城</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* 页面补充样式 */
+.brand span.dot{color:#e17c55}
+.tip-strip{display:flex;gap:10px;align-items:center;margin:14px 0 0;padding:10px 14px;border-radius:12px;
+  background:#fdf6ee;border:1px dashed #ecc9a8;color:#a2714b;font-size:12px}
+.tip-strip b{color:#d66f45}
+.countdown{margin-top:8px;text-align:center;color:#8a9a8f;font-size:11px}
+.countdown b{color:#d66f45}
+.cart-row input:hover{background:#ffe3dd}
+.chip{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:10px;background:#eef7f1;color:#3e8a63;font-size:10px}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ================= 顶部 ================= -->
+  <header class="topbar">
+    <div class="brand">花间集<span class="dot">·</span><small>HUAJIANJI FLOWER &amp; PLANT</small></div>
+    <div class="top-note">学号末位 2 ｜ 鲜花绿植主题</div>
+    <a class="cart-link" href="#cartArea">🛒 购物车 <b id="cartCount">0</b></a>
+  </header>
+
+  <!-- ================= 首屏 ================= -->
+  <section class="hero">
+    <div>
+      <p class="eyebrow">ONLINE FLOWER SHOP</p>
+      <h1>欢迎来到花间集</h1>
+      <p class="hero-text">
+        一束花，一盆绿，把日子过得有生气。<br>
+        鲜花绿植 · 当日现扎 · 校园自提 &amp; 同城配送
+      </p>
+      <a class="hero-link" href="#goodsArea">开始选购</a>
+    </div>
+    <div class="hero-icon">💐</div>
+  </section>
+
+  <!-- ================= 时钟 + 购物车 ================= -->
+  <div class="clock-order-grid">
+
+    <!-- 模拟时钟 -->
+    <section class="panel">
+      <p class="eyebrow">CURRENT TIME</p>
+      <h2>现在几点？</h2>
+
+      <div class="clock">
+        <i class="num n12">12</i><i class="num n1">1</i><i class="num n2">2</i>
+        <i class="num n3">3</i><i class="num n4">4</i><i class="num n5">5</i>
+        <i class="num n6">6</i><i class="num n7">7</i><i class="num n8">8</i>
+        <i class="num n9">9</i><i class="num n10">10</i><i class="num n11">11</i>
+        <div class="hand hour" id="hourHand"></div>
+        <div class="hand minute" id="minuteHand"></div>
+        <div class="hand second" id="secondHand"></div>
+        <div class="pin"></div>
+      </div>
+
+      <div class="digital" id="digital">00:00:00</div>
+      <div class="date" id="dateText">正在获取日期…</div>
+      <div class="time-rule" id="timeRule">正在判断优惠时段…</div>
+      <div class="countdown" id="countdown"></div>
+    </section>
+
+    <!-- 购物车 -->
+    <section class="panel" id="cartArea">
+      <p class="eyebrow">ORDER SUMMARY</p>
+      <h2>我的购物车</h2>
+
+      <div class="cart-items" id="cartItems">请先选择商品。</div>
+
+      <div class="summary">
+        <div><p>商品总额</p><b>¥<span id="sumGoods">0.00</span></b></div>
+        <div><p>配送费用</p><b>¥<span id="sumDelivery">0.00</span></b></div>
+        <div><p>金额优惠</p><b>-¥<span id="sumAmountOff">0.00</span></b></div>
+        <div><p>时间优惠</p><b>-¥<span id="sumTimeOff">0.00</span></b></div>
+        <div class="pay-total"><p>最终应付</p><b>¥<span id="sumPay">0.00</span></b></div>
+      </div>
+
+      <button class="checkout-btn" id="checkoutBtn">结算并查看应付</button>
+      <p class="message" id="message"></p>
+    </section>
+  </div>
+
+  <!-- ================= 商品 ================= -->
+  <section id="goodsArea">
+    <div class="goods-heading">
+      <div>
+        <h2>本店精选商品</h2>
+        <p>共展示 3 种商品：鲜花、盆栽、花束，全部用 Emoji 图标</p>
+      </div>
+      <p>🛍️ 加入购物车即可开始结算</p>
+    </div>
+
+    <div class="goods-grid" id="goodsGrid"><!-- 商品卡片 --></div>
+  </section>
+
+  <!-- ================= 规则 ================= -->
+  <section class="rules">
+    <h2>本店优惠规则</h2>
+    <div class="rules-grid">
+      <div>
+        <b>金额优惠</b>
+        <p>总额不满 59 元：原价，不收配送费；<br>
+           59 元至不满 99 元：加收 6 元配送费；<br>
+           99 元及以上：立减 10 元，不收配送费。</p>
+      </div>
+      <div>
+        <b>时间优惠（学号末位 2）</b>
+        <p>09:00–11:00 立减 6 元；<br>
+           18:00–20:00 立减 4 元。<br>
+           <span class="chip">两段时段与金额优惠可叠加</span></p>
+      </div>
+      <div>
+        <b>结算说明</b>
+        <p>最终应付 = 商品总额 + 配送费 − 金额优惠 − 时间优惠。<br>
+           不足 0 元时按 0 元结算。</p>
+      </div>
+    </div>
+    <p class="note">
+      📍 本页面为课堂模拟，不涉及真实交易或支付。花间集 · 校园鲜花绿植小站 ·
+      时钟用 Date 对象取本地时间，setInterval 每秒刷新一次。
+    </p>
+  </section>
+
+  <div class="footer">花间集 ｜ 个性化线上商城 · JavaScript 基础应用上机作业 work4</div>
+</div>
+
+<script>
+/* ============================================================
+   花间集 · 鲜花绿植商城
+   学号末位：2  →  主题：鲜花绿植
+   时间优惠：09:00–11:00 减 6 元；18:00–20:00 减 4 元
+   ============================================================ */
+
+/* ---------- 1. 商品数据（数组 + 对象） ---------- */
+var goods = [
+    { emoji: '🌹', name: '厄瓜多尔红玫瑰', desc: '花语：热烈的爱 · 单枝礼盒装', price: 68.00, tag: '精选商品 01' },
+    { emoji: '🪴', name: '桌面多肉盆栽',   desc: '耐旱好养 · 窗台治愈系小绿植', price: 39.90, tag: '精选商品 02' },
+    { emoji: '💐', name: '周末手作花束',   desc: '当季花材 · 花艺师现场手扎',   price: 128.00, tag: '精选商品 03' }
+];
+
+/* 购物车：用一个与 goods 同长度的数组记录每件商品的数量 */
+var cart = [0, 0, 0];
+
+/* ---------- 2. 学号末位 2 的时间优惠规则 ---------- */
+var TIME_RULES = [
+    { start: 9 * 60,  end: 11 * 60, minus: 6, label: '09:00–11:00' },
+    { start: 18 * 60, end: 20 * 60, minus: 4, label: '18:00–20:00' }
+];
+
+/* 判断“分钟数”处于哪一段优惠时段，返回 {minus, label} 或 null */
+function findTimeRule(minutes) {
+    for (var i = 0; i < TIME_RULES.length; i++) {
+        if (minutes >= TIME_RULES[i].start && minutes < TIME_RULES[i].end) {
+            return TIME_RULES[i];
+        }
+    }
+    return null;
+}
+
+/* ---------- 3. 金额计算 ---------- */
+function calcBill() {
+    var total = 0;
+    for (var i = 0; i < goods.length; i++) {
+        total += goods[i].price * cart[i];
+    }
+
+    /* 统一金额优惠规则 */
+    var delivery = 0;    // 配送费
+    var amountOff = 0;   // 金额优惠
+    if (total > 0) {
+        if (total < 59) {
+            delivery = 0; amountOff = 0;
+        } else if (total < 99) {
+            delivery = 6; amountOff = 0;
+        } else {
+            delivery = 0; amountOff = 10;
+        }
+    }
+
+    /* 时间优惠：按当前本地时间的“分钟数”判断 */
+    var now = new Date();
+    var minutes = now.getHours() * 60 + now.getMinutes();
+    var rule = findTimeRule(minutes);
+    var timeOff = 0;
+    if (rule !== null && total > 0) {
+        timeOff = rule.minus;
+    }
+
+    var pay = total + delivery - amountOff - timeOff;
+    if (pay < 0) pay = 0;
+
+    return {
+        total: total, delivery: delivery, amountOff: amountOff,
+        timeOff: timeOff, pay: pay, rule: rule
+    };
+}
+
+/* ---------- 4. 渲染商品列表 ---------- */
+function renderGoods() {
+    var grid = document.getElementById('goodsGrid');
+    var html = '';
+    for (var i = 0; i < goods.length; i++) {
+        var g = goods[i];
+        html += '<article class="goods-card">' +
+            '<div class="goods-picture">' + g.emoji + '<i>' + g.tag + '</i></div>' +
+            '<h3>' + g.name + '</h3>' +
+            '<p class="goods-desc">' + g.desc + '</p>' +
+            '<p class="goods-price">¥' + g.price.toFixed(2) + '</p>' +
+            '<input type="button" value="加入购物车 🛒" onclick="addToCart(' + i + ')">' +
+            '</article>';
+    }
+    grid.innerHTML = html;
+}
+
+/* ---------- 5. 加入购物车 / 移除 ---------- */
+function addToCart(index) {
+    cart[index]++;
+    refresh();
+    document.getElementById('message').textContent = '已把「' + goods[index].name + '」加入购物车 🛒';
+}
+
+function removeOne(index) {
+    if (cart[index] > 0) {
+        cart[index]--;
+    }
+    refresh();
+}
+
+/* ---------- 6. 渲染购物车 ---------- */
+function renderCart() {
+    var box = document.getElementById('cartItems');
+    var html = '';
+    var count = 0;
+
+    for (var i = 0; i < goods.length; i++) {
+        if (cart[i] > 0) {
+            count += cart[i];
+            html += '<div class="cart-row">' +
+                '<p>' + goods[i].emoji + ' ' + goods[i].name +
+                    ' &nbsp;×' + cart[i] + '</p>' +
+                '<b>¥' + (goods[i].price * cart[i]).toFixed(2) + '</b>' +
+                '<input type="button" value="移除" onclick="removeOne(' + i + ')">' +
+                '</div>';
+        }
+    }
+
+    if (count === 0) {
+        box.innerHTML = '请先选择商品。';
+    } else {
+        box.innerHTML = html;
+    }
+    document.getElementById('cartCount').textContent = count;
+}
+
+/* ---------- 7. 刷新金额 ---------- */
+function refresh() {
+    renderCart();
+
+    var bill = calcBill();
+
+    document.getElementById('sumGoods').textContent     = bill.total.toFixed(2);
+    document.getElementById('sumDelivery').textContent  = bill.delivery.toFixed(2);
+    document.getElementById('sumAmountOff').textContent = bill.amountOff.toFixed(2);
+    document.getElementById('sumTimeOff').textContent   = bill.timeOff.toFixed(2);
+    document.getElementById('sumPay').textContent       = bill.pay.toFixed(2);
+
+    if (bill.total === 0) {
+        document.getElementById('message').textContent = '选择商品后即可结算。';
+    }
+}
+
+/* ---------- 8. 结算按钮 ---------- */
+document.getElementById('checkoutBtn').onclick = function () {
+    var bill = calcBill();
+    var msg = document.getElementById('message');
+    if (bill.total === 0) {
+        msg.textContent = '购物车还是空的，先挑一束花吧 🌷';
+        return;
+    }
+    msg.textContent = '💐 结算成功！商品 ' + bill.total.toFixed(2) +
+        ' 元，配送费 ' + bill.delivery.toFixed(2) +
+        ' 元，金额优惠 ' + bill.amountOff.toFixed(2) +
+        ' 元，时间优惠 ' + bill.timeOff.toFixed(2) +
+        ' 元，应付 ' + bill.pay.toFixed(2) + ' 元。';
+};
+
+/* ---------- 9. 模拟时钟 + 日期 + 优惠时段提示 ---------- */
+var WEEKDAYS = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+
+function pad(n) {
+    return (n < 10 ? '0' : '') + n;
+}
+
+function tick() {
+    var now = new Date();
+    var h = now.getHours();
+    var m = now.getMinutes();
+    var s = now.getSeconds();
+
+    /* 模拟时钟指针的角度 */
+    var hourDeg = (h % 12) * 30 + m * 0.5 + s * (0.5 / 60);
+    var minuteDeg = m * 6 + s * 0.1;
+    var secondDeg = s * 6;
+
+    document.getElementById('hourHand').style.transform =
+        'translateX(-50%) rotate(' + hourDeg + 'deg)';
+    document.getElementById('minuteHand').style.transform =
+        'translateX(-50%) rotate(' + minuteDeg + 'deg)';
+    document.getElementById('secondHand').style.transform =
+        'translateX(-50%) rotate(' + secondDeg + 'deg)';
+
+    /* 数字时间与日期 */
+    document.getElementById('digital').textContent =
+        pad(h) + ':' + pad(m) + ':' + pad(s);
+    document.getElementById('dateText').textContent =
+        now.getFullYear() + ' 年 ' + (now.getMonth() + 1) + ' 月 ' + now.getDate() + ' 日　' +
+        WEEKDAYS[now.getDay()];
+
+    /* 优惠时段提示 */
+    var minutes = h * 60 + m;
+    var rule = findTimeRule(minutes);
+    var ruleBox = document.getElementById('timeRule');
+    var countBox = document.getElementById('countdown');
+
+    if (rule !== null) {
+        ruleBox.innerHTML = '🌷 现在处于 <b>' + rule.label + '</b> 优惠时段，下单立减 ' +
+            rule.minus + ' 元';
+        countBox.textContent = '优惠剩余 ' + (rule.end - minutes) + ' 分钟';
+    } else {
+        ruleBox.innerHTML = '🕒 当前不在优惠时段（09:00–11:00 减 6 元，18:00–20:00 减 4 元）';
+        /* 找下一个优惠时段，算还差多久 */
+        var next = null;
+        for (var i = 0; i < TIME_RULES.length; i++) {
+            if (minutes < TIME_RULES[i].start) { next = TIME_RULES[i]; break; }
+        }
+        if (next === null) {
+            next = TIME_RULES[0];
+            countBox.textContent = '距明天 ' + next.label + ' 优惠还有 ' +
+                (24 * 60 - minutes + next.start) + ' 分钟';
+        } else {
+            countBox.textContent = '距 ' + next.label + ' 优惠还有 ' +
+                (next.start - minutes) + ' 分钟';
+        }
+    }
+
+    refresh();   /* 时间变化后重算时间优惠 */
+}
+
+/* ---------- 10. 页面启动 ---------- */
+renderGoods();
+tick();
+setInterval(tick, 1000);
+</script>
+</body>
+</html>
